@@ -53,6 +53,13 @@ python -m pip install rich
 
 > **Em breve disponível no AUR.**<br>
 > Assim que o pacote estiver publicado, a instalação poderá ser feita com seu AUR helper favorito.
+> Por enquanto você consegue instalar localmente usando o comando abaixo
+
+```bash
+git clone https://github.com/SchweinsteigerF1/Pacmin
+cd Pacmin
+makepkg -si
+```
 
 ## Uso
 
