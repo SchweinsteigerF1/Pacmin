@@ -13,6 +13,16 @@ class PacminError(Exception):
     pass
 
 
+CONSULTAS_COM_RESULTADO_OPCIONAL = {
+    ("pacman", "-Qu"),
+    ("pacman", "-Qdt"),
+    ("pacman", "-Qem"),
+    ("pacman", "-Quq"),
+    ("pacman", "-Qdtq"),
+    ("pacman", "-Qemq"),
+}
+
+
 def obter_pacotes(cmd: list[str]) -> list[str]:
     try:
         ambiente = os.environ.copy()
@@ -28,7 +38,13 @@ def obter_pacotes(cmd: list[str]) -> list[str]:
         if (
             resultado.returncode == 1
             and not resultado.stdout.strip()
-            and erro.endswith("no applicable packages found")
+            and (
+                erro.endswith("no applicable packages found")
+                or (
+                    tuple(cmd) in CONSULTAS_COM_RESULTADO_OPCIONAL
+                    and not erro
+                )
+            )
         ):
             return []
 
