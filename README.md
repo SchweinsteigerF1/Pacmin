@@ -2,6 +2,7 @@
   <img src="assets/logotipo.png" alt="Pacmin" width="220">
 
 # Pacmin
+Site: https://schweinsteigerf1.github.io/Pacmin/
 
 **Um inspetor rápido, leve e elegante para o gerenciador de pacotes do Arch Linux**
 
