@@ -22,6 +22,11 @@ CONSULTAS_COM_RESULTADO_OPCIONAL = {
     ("pacman", "-Qemq"),
 }
 
+MENSAGENS_SEM_RESULTADO = (
+    "no applicable packages found",
+    "no packages found",
+)
+
 
 def obter_pacotes(cmd: list[str]) -> list[str]:
     try:
@@ -39,7 +44,7 @@ def obter_pacotes(cmd: list[str]) -> list[str]:
             resultado.returncode == 1
             and not resultado.stdout.strip()
             and (
-                erro.endswith("no applicable packages found")
+                any(erro.lower().endswith(mensagem) for mensagem in MENSAGENS_SEM_RESULTADO)
                 or (
                     tuple(cmd) in CONSULTAS_COM_RESULTADO_OPCIONAL
                     and not erro

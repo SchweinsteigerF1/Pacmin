@@ -25,6 +25,16 @@ class ObterPacotesTests(unittest.TestCase):
                 with self.subTest(comando=comando):
                     self.assertEqual(obter_pacotes(comando), [])
 
+    def test_optional_query_no_packages_message_is_not_an_error(self):
+        resultado = SimpleNamespace(
+            returncode=1,
+            stdout="",
+            stderr="error: no packages found",
+        )
+
+        with patch("pacmin.subprocess.run", return_value=resultado):
+            self.assertEqual(obter_pacotes(["pacman", "-Qu"]), [])
+
     def test_other_pacman_errors_are_preserved(self):
         resultado = SimpleNamespace(
             returncode=1, stdout="", stderr="error: failed to synchronize database"

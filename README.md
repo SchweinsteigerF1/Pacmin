@@ -14,7 +14,7 @@
 
 O **Pacmin** é uma ferramenta de linha de comando que consulta o Pacman e apresenta, de forma clara e objetiva, informações sobre pacotes instalados, atualizações disponíveis, dependências órfãs e pacotes externos.
 
-ATENÇÃO! O Pacmin não foi feito pra subistituir o Pacman ele foi feito para deixar mais simples á verificação de pacotes. 
+ATENÇÃO! O Pacmin não foi feito para substituir o Pacman; ele foi feito para simplificar a verificação de pacotes.
 
 <div align="center">
   <img src="assets/schweinsteigerf1-pacmin-diagram.png" alt="Visão geral do Pacmin" width="720">
